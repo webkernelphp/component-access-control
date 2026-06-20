@@ -1,0 +1,63 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "webkernel/component-access-control",
+    "description": "Role-based access control for Webkernel panels. Provides RBAC via Spatie permissions, automatic policy generation, fine-grained page and resource permissions, and a Filament management UI.",
+    "version": "0.1.0",
+    "homepage": "https://www.webkernelphp.com/",
+    "type": "webkernel-component",
+    "license": "EPL-2.0",
+    "authors": [
+        {
+            "name": "El Moumen Yassine",
+            "email": "yassine@numerimondes.com",
+            "homepage": "https://webkernelphp.com/about"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/webkernelphp/component-access-control/issues"
+    },
+    "require": {
+        "laravel/framework": "*",
+        "filament/filament": "*",
+        "spatie/laravel-permission": "^6.0|^7.0",
+        "webkernel/standard-lifecycle": ">=0.1.0",
+        "webkernel/component-plugin": ">=0.1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "pestphp/pest-plugin-livewire": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkernel\\Component\\AccessControl\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webkernel\\Component\\AccessControl\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkernel\\Component\\AccessControl\\Providers\\AccessControlServiceProvider"
+            ],
+            "aliases": {
+                "AccessControl": "Webkernel\\Component\\AccessControl\\Facades\\AccessControl"
+            }
+        },
+        "webkernel": {
+            "package_repo": "git@github.com:webkernelphp/component-access-control.git",
+            "prefix": "component-access-control",
+            "config_scope": "access"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
