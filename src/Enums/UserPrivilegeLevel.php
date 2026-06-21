@@ -1,9 +1,5 @@
-<?php
-
-declare(strict_types=1);
-
+<?php declare(strict_types=1);
 namespace Webkernel\Component\AccessControl\Enums;
-
 enum UserPrivilegeLevel: string
 {
     // Internal
@@ -33,20 +29,13 @@ enum UserPrivilegeLevel: string
     public function description(): string
     {
         return match ($this) {
-            self::APP_OWNER =>
-                'Ultimate authority over the platform instance. Reserved for internal users only.',
-            self::SUPER_ADMIN =>
-                'Full administrative access to all platform features and modules.',
-            self::SYSADMIN =>
-                'Technical control over infrastructure and system configuration.',
-            self::STAFF =>
-                'Standard authenticated platform team member with role-assigned permissions.',
-            self::EXTERNAL_SUPER_ADMIN =>
-                'Full administrative access, equivalent to Super Admin, granted to an external provider.',
-            self::EXTERNAL_SYSADMIN =>
-                'Technical system access equivalent to SysAdmin, granted externally.',
-            self::EXTERNAL_STAFF =>
-                'Standard collaborator access, granted to an external contractor.',
+            self::APP_OWNER => 'Ultimate authority over the platform instance. Reserved for internal users only.',
+            self::SUPER_ADMIN => 'Full administrative access to all platform features and modules.',
+            self::SYSADMIN => 'Technical control over infrastructure and system configuration.',
+            self::STAFF => 'Standard authenticated platform team member with role-assigned permissions.',
+            self::EXTERNAL_SUPER_ADMIN => 'Full administrative access, equivalent to Super Admin, granted to an external provider.',
+            self::EXTERNAL_SYSADMIN => 'Technical system access equivalent to SysAdmin, granted externally.',
+            self::EXTERNAL_STAFF => 'Standard collaborator access, granted to an external contractor.',
         };
     }
 
@@ -103,12 +92,15 @@ enum UserPrivilegeLevel: string
         };
     }
 
-    // Collections
+    /** Collections
+     * @return array<int,mixed>
+     * */
     public static function internalLevels(): array
     {
         return [self::APP_OWNER, self::SUPER_ADMIN, self::SYSADMIN, self::STAFF];
     }
 
+    /** @return array<int,mixed> */
     public static function externalLevels(): array
     {
         return [self::EXTERNAL_SUPER_ADMIN, self::EXTERNAL_SYSADMIN, self::EXTERNAL_STAFF];
