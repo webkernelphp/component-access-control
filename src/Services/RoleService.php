@@ -11,11 +11,11 @@ use Webkernel\Component\AccessControl\Models\Role;
 use Webkernel\Component\AccessControl\Registry\ModulePermissionRegistry;
 use Webkernel\Component\AccessControl\Registry\PermissionKeyBuilder;
 
-final class RoleService
+final readonly class RoleService
 {
     public function __construct(
-        private readonly ModulePermissionRegistry $registry,
-        private readonly PermissionSyncService $syncService,
+        private ModulePermissionRegistry $registry,
+        private PermissionSyncService $syncService,
     ) {}
 
     public function createRole(string $name, array $permissionNames = []): Role

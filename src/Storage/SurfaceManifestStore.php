@@ -8,11 +8,11 @@ use Illuminate\Contracts\Cache\Repository as CacheRepository;
 use Illuminate\Filesystem\Filesystem;
 use Webkernel\Component\AccessControl\Discovery\FilamentSurface;
 
-final class SurfaceManifestStore
+final readonly class SurfaceManifestStore
 {
     public function __construct(
-        private readonly Filesystem $files,
-        private readonly CacheRepository $cache,
+        private Filesystem $files,
+        private CacheRepository $cache,
     ) {}
 
     public function path(): string

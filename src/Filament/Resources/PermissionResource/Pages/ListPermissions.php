@@ -12,6 +12,7 @@ class ListPermissions extends ListRecords
 {
     protected static string $resource = PermissionResource::class;
 
+    #[\Override]
     public function mount(): void
     {
         AccessControl::sync();

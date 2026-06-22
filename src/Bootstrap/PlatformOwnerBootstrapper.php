@@ -11,10 +11,10 @@ use Webkernel\Component\AccessControl\Enums\UserPrivilegeLevel;
 use Webkernel\Component\AccessControl\Models\UserPrivilege;
 use Webkernel\Component\Config\Platform\PlatformConfigStore;
 
-final class PlatformOwnerBootstrapper
+final readonly class PlatformOwnerBootstrapper
 {
     public function __construct(
-        private readonly PlatformConfigStore $platformConfig,
+        private PlatformConfigStore $platformConfig,
     ) {}
 
     public function ensure(): void
@@ -50,7 +50,7 @@ final class PlatformOwnerBootstrapper
 
         $user = $this->resolveOwnerUser($userModel, $ownerConfig);
 
-        if ($user === null) {
+        if (!$user instanceof \Illuminate\Contracts\Auth\Authenticatable) {
             return;
         }
 

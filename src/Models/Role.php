@@ -17,6 +17,7 @@ class Role extends SpatieRole
         parent::__construct($attributes);
     }
 
+    #[\Override]
     public function getConnectionName(): ?string
     {
         return $this->connection ?? (string) config('access-control.connection', 'webkernel_primary');

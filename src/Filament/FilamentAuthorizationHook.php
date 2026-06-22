@@ -48,7 +48,7 @@ final class FilamentAuthorizationHook extends ComponentHook
 
         $type = $this->resolveType($this->component);
 
-        if ($type === null) {
+        if (!$type instanceof \Webkernel\Component\AccessControl\Auth\FilamentComponentType) {
             return;
         }
 

@@ -27,6 +27,7 @@ use Webkernel\Component\Config\Bootstrappers\ConfigInjectionDispatcher;
 
 class AccessControlServiceProvider extends ServiceProvider
 {
+    #[\Override]
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../../config/access-control.php', 'access-control');
@@ -47,7 +48,7 @@ class AccessControlServiceProvider extends ServiceProvider
         $this->app->singleton(AccessControl::class);
         $this->app->singleton('access-control', fn ($app) => $app->make(AccessControl::class));
 
-        $this->app->singleton(WebkernelAuth::class, fn () => new WebkernelAuth(
+        $this->app->singleton(WebkernelAuth::class, fn (): \Webkernel\Component\AccessControl\Auth\WebkernelAuth => new WebkernelAuth(
             authorization: $this->app->make(FilamentAuthorizationService::class),
             denyAll: (bool) config('access-control.deny_all', false),
         ));
@@ -83,7 +84,7 @@ class AccessControlServiceProvider extends ServiceProvider
             return;
         }
 
-        Gate::before(static fn (): ?bool => false);
+        Gate::before(static fn (): bool => false);
 
         Filament::serving(function (): void {
             if (! Filament::auth()->check()) {

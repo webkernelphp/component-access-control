@@ -11,12 +11,12 @@ use Webkernel\Component\AccessControl\Resolvers\BusinessContextResolver;
 use Webkernel\Component\AccessControl\Services\PrivilegeService;
 use Webkernel\Component\AccessControl\Support\ModuleDefaults;
 
-final class DynamicPolicy
+final readonly class DynamicPolicy
 {
     public function __construct(
-        private readonly PrivilegeService $privilegeService,
-        private readonly ModulePermissionRegistry $registry,
-        private readonly BusinessContextResolver $businessContextResolver,
+        private PrivilegeService $privilegeService,
+        private ModulePermissionRegistry $registry,
+        private BusinessContextResolver $businessContextResolver,
     ) {}
 
     /**

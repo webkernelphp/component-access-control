@@ -38,6 +38,7 @@ class UserBusinessAccess extends Model
         'is_primary'        => 'boolean',
     ];
 
+    #[\Override]
     protected static function boot(): void
     {
         parent::boot();

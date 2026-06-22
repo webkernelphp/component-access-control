@@ -13,11 +13,11 @@ use Webkernel\Component\AccessControl\Discovery\FilamentSurfaceType;
 use Webkernel\Component\AccessControl\Registry\PermissionKeyBuilder;
 use Webkernel\Component\AccessControl\Storage\SurfaceManifestStore;
 
-final class FilamentAuthorizationService
+final readonly class FilamentAuthorizationService
 {
     public function __construct(
-        private readonly PrivilegeService $privilegeService,
-        private readonly SurfaceManifestStore $manifestStore,
+        private PrivilegeService $privilegeService,
+        private SurfaceManifestStore $manifestStore,
     ) {}
 
     public function check(
@@ -44,7 +44,7 @@ final class FilamentAuthorizationService
             return $this->checkClass($type, $namespaceOrClass, $user);
         }
 
-        return $this->checkDiscoveredSurface($type, $namespaceOrClass, $directory, $user);
+        return $this->checkDiscoveredSurface($type, $namespaceOrClass, $user);
     }
 
     public function checkClass(
@@ -87,7 +87,6 @@ final class FilamentAuthorizationService
     private function checkDiscoveredSurface(
         FilamentComponentType|string $type,
         string $namespace,
-        string $directory,
         Authenticatable $user,
     ): bool {
         $panel = Filament::getCurrentPanel();

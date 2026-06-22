@@ -35,7 +35,9 @@ trait HasRoles
         if (! method_exists($this, 'isSuperAdmin')) {
             return false;
         }
-
-        return $this->isSuperAdmin() || (method_exists($this, 'isAppOwner') && $this->isAppOwner());
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+        return method_exists($this, 'isAppOwner') && $this->isAppOwner();
     }
 }

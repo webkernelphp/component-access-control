@@ -168,7 +168,7 @@ final class FilamentSurfaceScanner
 
     private function normalizeRelationManagerClass(
         RelationManager|RelationManagerConfiguration|string $relation,
-    ): ?string {
+    ): string {
         if ($relation instanceof RelationManagerConfiguration) {
             return $relation->relationManager;
         }

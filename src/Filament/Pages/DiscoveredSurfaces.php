@@ -53,15 +53,13 @@ class DiscoveredSurfaces extends Page implements HasTable
         $manifest = AccessControl::getManifest();
         $surfaces = is_array($manifest) ? ($manifest['surfaces'] ?? []) : [];
 
-        return collect($surfaces)->map(function (array $surface, int $index): array {
-            return [
-                'id' => $index + 1,
-                'panel_id' => $surface['panel_id'] ?? '',
-                'type' => $surface['type'] ?? '',
-                'label' => $surface['label'] ?? '',
-                'class' => $surface['class'] ?? '',
-                'permissions' => implode(', ', $surface['permissions'] ?? []),
-            ];
-        });
+        return collect($surfaces)->map(fn(array $surface, int $index): array => [
+            'id' => $index + 1,
+            'panel_id' => $surface['panel_id'] ?? '',
+            'type' => $surface['type'] ?? '',
+            'label' => $surface['label'] ?? '',
+            'class' => $surface['class'] ?? '',
+            'permissions' => implode(', ', $surface['permissions'] ?? []),
+        ]);
     }
 }

@@ -38,6 +38,7 @@ class UserPrivilege extends Model
         'user_origin' => UserOrigin::class,
     ];
 
+    #[\Override]
     protected static function boot(): void
     {
         parent::boot();

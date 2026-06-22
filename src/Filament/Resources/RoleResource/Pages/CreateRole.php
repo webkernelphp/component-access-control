@@ -15,6 +15,7 @@ class CreateRole extends CreateRecord
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
+    #[\Override]
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['guard_name'] = config('access-control.guard', 'web');

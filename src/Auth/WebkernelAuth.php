@@ -6,11 +6,11 @@ namespace Webkernel\Component\AccessControl\Auth;
 
 use Webkernel\Component\AccessControl\Services\FilamentAuthorizationService;
 
-final class WebkernelAuth
+final readonly class WebkernelAuth
 {
     public function __construct(
-        private readonly FilamentAuthorizationService $authorization,
-        private readonly bool $denyAll = false,
+        private FilamentAuthorizationService $authorization,
+        private bool $denyAll = false,
     ) {}
 
     public function check(

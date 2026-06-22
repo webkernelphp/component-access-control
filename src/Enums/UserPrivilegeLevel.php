@@ -109,14 +109,14 @@ enum UserPrivilegeLevel: string
     public static function allByRank(): array
     {
         $cases = self::cases();
-        usort($cases, fn (self $a, self $b) => $b->rank() <=> $a->rank());
+        usort($cases, fn (self $a, self $b): int => $b->rank() <=> $a->rank());
         return $cases;
     }
 
     public static function options(): array
     {
         return array_column(
-            array_map(fn (self $c) => [$c->value, $c->label()], self::allByRank()),
+            array_map(fn (self $c): array => [$c->value, $c->label()], self::allByRank()),
             1, 0,
         );
     }

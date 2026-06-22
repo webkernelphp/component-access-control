@@ -16,15 +16,15 @@ use Webkernel\Component\AccessControl\Services\PrivilegeService;
 use Webkernel\Component\AccessControl\Services\RoleService;
 use Webkernel\Component\AccessControl\Storage\SurfaceManifestStore;
 
-final class AccessControl
+final readonly class AccessControl
 {
     public function __construct(
-        private readonly ModulePermissionRegistry $registry,
-        private readonly PermissionSyncService $syncService,
-        private readonly RoleService $roleService,
-        private readonly PrivilegeService $privilegeService,
-        private readonly FilamentSurfaceScanner $scanner,
-        private readonly SurfaceManifestStore $manifestStore,
+        private ModulePermissionRegistry $registry,
+        private PermissionSyncService $syncService,
+        private RoleService $roleService,
+        private PrivilegeService $privilegeService,
+        private FilamentSurfaceScanner $scanner,
+        private SurfaceManifestStore $manifestStore,
     ) {}
 
     /**

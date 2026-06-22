@@ -11,13 +11,13 @@ use Webkernel\Component\AccessControl\Models\Permission;
 use Webkernel\Component\AccessControl\Registry\ModulePermissionRegistry;
 use Webkernel\Component\AccessControl\Storage\SurfaceManifestStore;
 
-final class PermissionSyncService
+final readonly class PermissionSyncService
 {
     public function __construct(
-        private readonly FilamentSurfaceScanner $scanner,
-        private readonly ModulePermissionRegistry $registry,
-        private readonly SurfaceManifestStore $manifestStore,
-        private readonly PermissionRegistrar $permissionRegistrar,
+        private FilamentSurfaceScanner $scanner,
+        private ModulePermissionRegistry $registry,
+        private SurfaceManifestStore $manifestStore,
+        private PermissionRegistrar $permissionRegistrar,
     ) {}
 
     public function sync(?string $businessId = null): bool
@@ -26,7 +26,7 @@ final class PermissionSyncService
         $modulePermissions = $this->registry->allPermissionKeys($businessId);
 
         $surfaceData = array_map(
-            static fn ($surface) => $surface->toArray(),
+            static fn (\Webkernel\Component\AccessControl\Discovery\FilamentSurface $surface): array => $surface->toArray(),
             $surfaces,
         );
 

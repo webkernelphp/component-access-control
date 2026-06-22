@@ -68,7 +68,7 @@ trait HasPrivilegeLevel
     ): UserPrivilege {
         $origin->assertCompatible($level);
 
-        $grantedById = $grantedBy === null ? $this->getKey() : $grantedBy->getKey();
+        $grantedById = $grantedBy instanceof \Webkernel\Component\AccessControl\Concerns\HasPrivilegeLevel ? $grantedBy->getKey() : $this->getKey();
 
         /** @var UserPrivilege|null $existing */
         $existing = $this->privilegeRelation()->first();
