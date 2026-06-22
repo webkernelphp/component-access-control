@@ -22,6 +22,7 @@
         "filament/filament": "*",
         "spatie/laravel-permission": "^6.0|^7.0",
         "webkernel/standard-lifecycle": ">=0.1.0",
+        "webkernel/component-configuration": ">=0.1.0",
         "webkernel/component-modules-essentials": ">=0.1.0",
         "webkernel/component-user": ">=0.1.0",
         "webkernel/component-business": ">=0.1.0"
