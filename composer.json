@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
     "name": "webkernel/component-access-control",
-    "description": "Sovereign access control for Webkernel. Platform privilege hierarchy, business scoping, and dynamic module-level RBAC — no generated policy files.",
-    "version": "0.1.0",
+    "description": "Sovereign access control for Webkernel. Platform privilege hierarchy, business scoping, and dynamic module-level RBAC \u2014 no generated policy files.",
+    "version": "0.12.0",
     "homepage": "https://www.webkernelphp.com/",
     "type": "webkernel-component",
     "license": "EPL-2.0",
@@ -21,11 +21,11 @@
         "laravel/framework": "*",
         "filament/filament": "*",
         "spatie/laravel-permission": "^6.0|^7.0",
-        "webkernel/standard-lifecycle": ">=0.1.0",
-        "webkernel/component-configuration": ">=0.1.0",
-        "webkernel/component-modules-essentials": ">=0.1.0",
-        "webkernel/component-user": ">=0.1.0",
-        "webkernel/component-business": ">=0.1.0"
+        "webkernel/standard-lifecycle": "0.12.0",
+        "webkernel/component-configuration": "0.12.0",
+        "webkernel/component-modules-essentials": "0.12.0",
+        "webkernel/component-user": "0.12.0",
+        "webkernel/component-business": "0.12.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.0",
